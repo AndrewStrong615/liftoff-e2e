@@ -115,7 +115,7 @@ export default function AppPage() {
         ))}
       </ul>
       <p className="note">
-        <a href="/contact">Send feedback</a>
+        <a href="/contact?from=app">Send feedback</a>
         {' · '}
         <a href="/delete-account">Delete my account</a>
       </p>

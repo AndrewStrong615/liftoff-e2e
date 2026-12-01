@@ -3,7 +3,7 @@ export default function Footer() {
     <footer className="foot">
       <span>© Habit Hub</span>
       <nav>
-        <a href="/contact">Contact &amp; feedback</a>
+        <a href="/contact">Support</a>
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
         <a href="/pricing">Pricing</a>

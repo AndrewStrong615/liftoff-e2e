@@ -31,7 +31,8 @@ export async function POST(request) {
   const { count } = await admin.from('contact_messages').select('id', { count: 'exact', head: true }).gte('created_at', since);
   if (count >= 100) return Response.json({ error: 'Too many messages right now. Please try again later.' }, { status: 429 });
 
-  const { error } = await admin.from('contact_messages').insert({
+  // Inserted as the caller (anon or signed in), so the table's row-level security policy applies.
+  const { error } = await supabase.from('contact_messages').insert({
     user_id: user?.id ?? null,
     email: email || user?.email || null,
     message,
