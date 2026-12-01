@@ -30,6 +30,8 @@ export async function POST(request) {
   const origin = new URL(request.url).origin;
   const session = await stripe.checkout.sessions.create({
     mode: 'subscription',
+    // Card only: Pro is a simple card subscription, and the shared account's other methods (Klarna, Cash App…) don't fit it.
+    payment_method_types: ['card'],
     line_items: [{ price: price.id, quantity: 1 }],
     client_reference_id: user.id,
     ...(sub?.provider_customer_id ? { customer: sub.provider_customer_id } : { customer_email: user.email }),
