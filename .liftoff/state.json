@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-01T00:31:52.351Z",
+  "steps": {
+    "hosting": {
+      "status": "todo",
+      "provider": null,
+      "note": null,
+      "updatedAt": null
+    },
+    "analytics": {
+      "status": "todo",
+      "provider": null,
+      "note": null,
+      "updatedAt": null
+    },
+    "crashes": {
+      "status": "todo",
+      "provider": null,
+      "note": null,
+      "updatedAt": null
+    },
+    "cicd": {
+      "status": "todo",
+      "provider": null,
+      "note": null,
+      "updatedAt": null
+    },
+    "monitoring": {
+      "status": "todo",
+      "provider": null,
+      "note": null,
+      "updatedAt": null
+    },
+    "landing": {
+      "status": "todo",
+      "provider": null,
+      "note": null,
+      "updatedAt": null
+    },
+    "growth": {
+      "status": "todo",
+      "provider": null,
+      "note": null,
+      "updatedAt": null
+    }
+  },
+  "tasks": [],
+  "checklist": {
+    "host-deploy": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "host-domain": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "host-https": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "host-env": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "host-previews": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "ana-sdk": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "ana-events": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "crash-sdk": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "crash-sourcemaps": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "crash-alerts": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "mon-uptime": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "mon-alerts": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "ci-workflow": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "ci-tests": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "ci-deploy": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "ci-secrets": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "land-page": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "land-cta": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "land-og": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "land-legal": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "land-support": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "land-capture": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "grow-feedback": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "grow-activation": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "grow-kit": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "sec-keys": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "sec-deps": {
+      "done": false,
+      "by": null,
+      "at": null
+    },
+    "sec-confirm": {
+      "done": false,
+      "by": null,
+      "at": null
+    }
+  },
+  "deploys": [],
+  "liveUrl": null,
+  "log": [],
+  "config": {},
+  "changes": {},
+  "root": "/private/tmp/claude-502/-Users-andrewstrong-liftoff-test/09b0dc24-2416-5b8e-8b0d-60e576e45b31/scratchpad/e2e-app",
+  "name": "Focus Timer",
+  "logo": null,
+  "slug": "e2e-app",
+  "framework": "Static site",
+  "platforms": [
+    "web"
+  ],
+  "integrations": {
+    "stripe": false,
+    "revenuecat": false,
+    "supabase": false,
+    "posthog": false,
+    "sentry": false,
+    "vercel": false,
+    "cloudflare": false,
+    "githubActions": false,
+    "eas": false,
+    "fastlane": false,
+    "lemonsqueezy": false,
+    "paddle": false,
+    "polar": false,
+    "storeIap": false,
+    "paypal": false,
+    "firebase": false,
+    "firebaseHosting": false,
+    "neon": false,
+    "netlify": false,
+    "clerk": false,
+    "auth0": false,
+    "betterAuth": false,
+    "nextAuth": false,
+    "firebaseAuth": false,
+    "supabaseAuth": false,
+    "resend": false,
+    "postmark": false,
+    "sendgrid": false
+  },
+  "auth": null,
+  "payments": [],
+  "packageManager": null,
+  "apps": [],
+  "profile": {
+    "detected": {},
+    "sells": null,
+    "purpose": {
+      "audience": {
+        "value": "personal",
+        "why": "Its README says it’s for you"
+      },
+      "chat": false
+    }
+  },
+  "updatedAt": "2026-12-01T00:32:08.588Z"
+}
