@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import * as Sentry from '@sentry/nextjs';
 import { createClient } from '@/lib/supabase/client';
 
 export default function AuthNav() {
@@ -11,6 +12,10 @@ export default function AuthNav() {
     const { data } = supabase.auth.onAuthStateChange((_event, session) => setUser(session?.user ?? null));
     return () => data.subscription.unsubscribe();
   }, []);
+
+  useEffect(() => {
+    Sentry.setUser(user ? { id: user.id } : null);
+  }, [user]);
 
   if (user === undefined) return <a href="/login" className="btn">Sign in</a>;
   if (!user) {
