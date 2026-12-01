@@ -1,11 +1,15 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { track } from '@/lib/analytics';
 
 // Starts Stripe Checkout. Signed-out visitors are sent to sign up first.
 export default function UpgradeButton({ className = 'btn primary', children = 'Upgrade to Pro' }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    track('paywall_viewed', { path: location.pathname });
+  }, []);
 
   async function go() {
     setBusy(true);
