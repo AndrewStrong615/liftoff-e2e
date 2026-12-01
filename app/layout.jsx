@@ -1,4 +1,5 @@
 import './globals.css';
+import AuthNav from './components/AuthNav';
 
 export const metadata = {
   title: 'Habit Hub',
@@ -13,7 +14,7 @@ export default function RootLayout({ children }) {
           <a href="/" className="brand">Habit Hub</a>
           <nav>
             <a href="/pricing">Pricing</a>
-            <a href="/app" className="btn">Open the app</a>
+            <AuthNav />
           </nav>
         </header>
         {children}

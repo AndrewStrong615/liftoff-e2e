@@ -23,3 +23,10 @@ main { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
 .habits label { flex: 1; display: flex; gap: 8px; align-items: center; }
 .streak { color: var(--muted); font-size: 14px; }
 .link { background: none; border: 0; color: var(--muted); cursor: pointer; }
+.auth { max-width: 420px; }
+.stack { display: grid; gap: 12px; }
+.stack label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.stack input { padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: none; color: var(--ink); font: inherit; }
+.error { color: #dc2626; }
+.btn.danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+.top .link { padding: 0; }

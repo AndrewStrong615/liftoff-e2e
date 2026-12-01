@@ -1,57 +1,102 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { createClient } from '@/lib/supabase/client';
 
 const FREE_LIMIT = 3;
-const today = () => new Date().toISOString().slice(0, 10);
 
-// Habits are kept in this browser for now.
-function load() {
-  try {
-    return JSON.parse(localStorage.getItem('habits') || '[]');
-  } catch {
-    return [];
-  }
-}
+const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const today = () => dayKey(new Date());
 
 function streak(days) {
   let n = 0;
   const d = new Date();
   for (;;) {
-    const key = d.toISOString().slice(0, 10);
-    if (!days.includes(key)) return n;
+    if (!days.includes(dayKey(d))) return n;
     n += 1;
     d.setDate(d.getDate() - 1);
   }
 }
 
 export default function AppPage() {
+  const [supabase] = useState(() => createClient());
   const [habits, setHabits] = useState([]);
+  const [pro, setPro] = useState(false);
   const [name, setName] = useState('');
-  useEffect(() => setHabits(load()), []);
-  useEffect(() => localStorage.setItem('habits', JSON.stringify(habits)), [habits]);
+  const [error, setError] = useState('');
+  const [loaded, setLoaded] = useState(false);
 
-  const add = (e) => {
+  const load = useCallback(async () => {
+    const [h, c, s] = await Promise.all([
+      supabase.from('habits').select('id, name, created_at').order('created_at'),
+      supabase.from('checkins').select('habit_id, day'),
+      supabase.from('subscriptions').select('plan, status').maybeSingle(),
+    ]);
+    if (h.error || c.error) {
+      setError('Could not load your habits. Please refresh.');
+      return;
+    }
+    const days = {};
+    for (const row of c.data) (days[row.habit_id] ||= []).push(row.day);
+    setHabits(h.data.map((x) => ({ ...x, days: days[x.id] || [] })));
+    setPro(s.data?.plan === 'pro' && ['active', 'trialing'].includes(s.data.status));
+    setLoaded(true);
+  }, [supabase]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const full = !pro && habits.length >= FREE_LIMIT;
+
+  async function add(e) {
     e.preventDefault();
-    if (!name.trim() || habits.length >= FREE_LIMIT) return;
-    setHabits([...habits, { id: crypto.randomUUID(), name: name.trim(), days: [] }]);
-    setName('');
-  };
-  const toggle = (id) => setHabits(habits.map((h) => (h.id !== id ? h : { ...h, days: h.days.includes(today()) ? h.days.filter((d) => d !== today()) : [...h.days, today()] })));
-  const remove = (id) => setHabits(habits.filter((h) => h.id !== id));
+    const trimmed = name.trim();
+    if (!trimmed || full) return;
+    setError('');
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    const { error } = await supabase.from('habits').insert({ name: trimmed, user_id: user.id });
+    if (error) setError(error.message.includes('Free plan') ? 'Free plan is limited to 3 habits.' : 'Could not add the habit.');
+    else setName('');
+    await load();
+  }
+
+  async function toggle(h) {
+    setError('');
+    const done = h.days.includes(today());
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    const { error } = done
+      ? await supabase.from('checkins').delete().eq('habit_id', h.id).eq('day', today())
+      : await supabase.from('checkins').insert({ habit_id: h.id, user_id: user.id, day: today() });
+    if (error) setError('Could not save that check-in.');
+    await load();
+  }
+
+  async function remove(id) {
+    setError('');
+    const { error } = await supabase.from('habits').delete().eq('id', id);
+    if (error) setError('Could not remove the habit.');
+    await load();
+  }
 
   return (
     <main className="app">
       <h1>Your habits</h1>
       <form onSubmit={add} className="add">
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Read 10 pages" aria-label="New habit" />
-        <button className="btn primary" disabled={habits.length >= FREE_LIMIT}>Add</button>
+        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Read 10 pages" aria-label="New habit" maxLength={100} />
+        <button className="btn primary" disabled={full}>Add</button>
       </form>
-      {habits.length >= FREE_LIMIT ? <p className="note">Free plan: 3 habits. <a href="/pricing">Go Pro</a> for unlimited.</p> : null}
+      {full ? <p className="note">Free plan: 3 habits. <a href="/pricing">Go Pro</a> for unlimited.</p> : null}
+      {error ? <p className="error" role="alert">{error}</p> : null}
+      {loaded && habits.length === 0 ? <p className="note">No habits yet. Add the first one you want to keep.</p> : null}
       <ul className="habits">
         {habits.map((h) => (
           <li key={h.id}>
             <label>
-              <input type="checkbox" checked={h.days.includes(today())} onChange={() => toggle(h.id)} />
+              <input type="checkbox" checked={h.days.includes(today())} onChange={() => toggle(h)} />
               {h.name}
             </label>
             <span className="streak">{streak(h.days)} day streak</span>
@@ -59,6 +104,7 @@ export default function AppPage() {
           </li>
         ))}
       </ul>
+      <p className="note"><a href="/delete-account">Delete my account</a></p>
     </main>
   );
 }
