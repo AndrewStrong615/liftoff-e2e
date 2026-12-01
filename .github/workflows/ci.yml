@@ -1,0 +1,85 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        env:
+          # Public values only: the build needs them to prerender pages.
+          NEXT_PUBLIC_SUPABASE_URL: https://twhcubhglbcjqprdvkme.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: build-placeholder
+        run: npm run build
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  preview:
+    name: Preview deploy
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: [build, test]
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_wh6VxkqC2BI2UKOPrXwG5L7F
+      VERCEL_PROJECT_ID: prj_xya76FN6MXjDKgMW2dLj041iImx2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i -g vercel@latest
+      - run: vercel pull --yes --environment=preview --token "${{ secrets.VERCEL_TOKEN }}"
+      - run: vercel build --token "${{ secrets.VERCEL_TOKEN }}"
+      - id: deploy
+        run: echo "url=$(vercel deploy --prebuilt --token "${{ secrets.VERCEL_TOKEN }}")" >> "$GITHUB_OUTPUT"
+      - run: echo "Preview ${{ steps.deploy.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: Deploy to production
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: [build, test]
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_wh6VxkqC2BI2UKOPrXwG5L7F
+      VERCEL_PROJECT_ID: prj_xya76FN6MXjDKgMW2dLj041iImx2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i -g vercel@latest
+      - run: vercel pull --yes --environment=production --token "${{ secrets.VERCEL_TOKEN }}"
+      - name: Build (uploads source maps to Sentry)
+        env:
+          CI: 'true'
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+        run: vercel build --prod --token "${{ secrets.VERCEL_TOKEN }}"
+      - run: vercel deploy --prebuilt --prod --token "${{ secrets.VERCEL_TOKEN }}"

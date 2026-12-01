@@ -1,0 +1,20 @@
+# One-off: sends a single test event to Sentry so we can confirm crash reporting is wired up.
+# This file is removed again right after it has run.
+name: Sentry test event
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/sentry-test.yml
+
+permissions: {}
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send test event
+        run: |
+          curl -fsS -X POST "https://o4512511460376576.ingest.us.sentry.io/api/4512524002721792/store/?sentry_version=7&sentry_key=fa0698b4d2a9b3f393cf0a8c757a8f8c" \
+            -H "Content-Type: application/json" \
+            -d '{"message":"Habit Hub setup test event (safe to ignore)","level":"info","environment":"ci","platform":"javascript"}'
