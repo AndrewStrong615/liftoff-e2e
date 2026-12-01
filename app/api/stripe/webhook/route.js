@@ -1,5 +1,6 @@
 import * as Sentry from '@sentry/nextjs';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { trackServer } from '@/lib/analytics-server';
 import { getStripe, PRO_PRICE_LOOKUP_KEY } from '@/lib/stripe';
 
 export const dynamic = 'force-dynamic';
@@ -57,6 +58,8 @@ async function recordSubscription(subscription, userIdHint) {
   if (!userId) throw new Error(`No Habit Hub user for Stripe subscription ${subscription.id}`);
 
   const live = ['active', 'trialing'].includes(subscription.status);
+  const { data: before, error: readError } = await admin.from('subscriptions').select('plan').eq('user_id', userId).maybeSingle();
+  if (readError) throw readError;
   const periodEnd = subscription.items?.data?.[0]?.current_period_end ?? subscription.current_period_end;
   const { error } = await admin.from('subscriptions').upsert({
     user_id: userId,
@@ -69,4 +72,24 @@ async function recordSubscription(subscription, userIdHint) {
     updated_at: new Date().toISOString(),
   });
   if (error) throw error;
+
+  // Pro unlocked for the first time (the user was not Pro before this event).
+  if (live && before?.plan !== 'pro') {
+    const price = subscription.items?.data?.[0]?.price;
+    try {
+      await trackServer(
+        userId,
+        'upgraded_to_pro',
+        {
+          plan: 'pro',
+          price: price?.unit_amount != null ? price.unit_amount / 100 : undefined,
+          currency: price?.currency,
+          interval: price?.recurring?.interval,
+        },
+        subscription.id,
+      );
+    } catch (e) {
+      Sentry.captureException(e, { extra: { subscriptionId: subscription.id } });
+    }
+  }
 }
