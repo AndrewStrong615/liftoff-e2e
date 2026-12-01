@@ -30,3 +30,20 @@ main { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
 .error { color: #dc2626; }
 .btn.danger { background: #dc2626; border-color: #dc2626; color: #fff; }
 .top .link { padding: 0; }
+.mock { margin: 28px 0; padding: 12px; border: 1px solid var(--line); border-radius: 16px; display: grid; gap: 8px; max-width: 460px; }
+.mock-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.mock-row em { margin-left: auto; font-style: normal; color: var(--muted); font-size: 14px; }
+.tick { width: 16px; height: 16px; border-radius: 5px; border: 2px solid var(--accent); display: inline-block; }
+.tick.on { background: var(--accent); }
+.block { margin-top: 48px; }
+.block h2 { margin: 0 0 12px; }
+details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+summary { cursor: pointer; font-weight: 600; }
+.subscribe { display: grid; gap: 10px; max-width: 460px; }
+.subscribe .row { display: flex; gap: 8px; }
+.subscribe input[type=email] { flex: 1; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: none; color: inherit; font: inherit; }
+.consent { font-size: 14px; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
+.hp { position: absolute; left: -9999px; height: 0; width: 0; opacity: 0; }
+.legal h2 { margin-top: 28px; font-size: 20px; }
+.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.foot nav { display: flex; gap: 16px; flex-wrap: wrap; }
