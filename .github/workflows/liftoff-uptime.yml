@@ -1,7 +1,7 @@
 # Liftoff uptime check for Habit Hub.
 # Every 10 minutes, checks the health endpoint. A failed run emails you
 # (GitHub's default), and posts to Slack if SLACK_WEBHOOK_URL is set.
-# Checks https://habithub-liftoff.xyz/api/health, or the repository variable LIFTOFF_HEALTH_URL if you set one.
+# Checks https://habit-hub-plum.vercel.app/api/health, or the repository variable LIFTOFF_HEALTH_URL if you set one.
 name: Uptime
 on:
   schedule:
@@ -17,7 +17,7 @@ jobs:
     steps:
       - name: Check health endpoint
         env:
-          URL: ${{ vars.LIFTOFF_HEALTH_URL || 'https://habithub-liftoff.xyz/api/health' }}
+          URL: ${{ vars.LIFTOFF_HEALTH_URL || 'https://habit-hub-plum.vercel.app/api/health' }}
         run: |
           for i in 1 2 3; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$URL") || code=000
@@ -31,7 +31,7 @@ jobs:
         if: failure()
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-          URL: ${{ vars.LIFTOFF_HEALTH_URL || 'https://habithub-liftoff.xyz/api/health' }}
+          URL: ${{ vars.LIFTOFF_HEALTH_URL || 'https://habit-hub-plum.vercel.app/api/health' }}
         run: |
           [ -z "$SLACK_WEBHOOK_URL" ] && exit 0
           curl -s -X POST -H 'content-type: application/json' \

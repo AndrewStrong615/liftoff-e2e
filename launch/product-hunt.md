@@ -7,7 +7,7 @@
 
 **Topics:** Productivity, Health & Fitness, Lifestyle
 
-**Link:** https://habithub-liftoff.xyz
+**Link:** https://habit-hub-plum.vercel.app
 
 ## Description
 

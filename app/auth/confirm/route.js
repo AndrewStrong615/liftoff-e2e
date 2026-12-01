@@ -16,6 +16,6 @@ export async function GET(request) {
   else if (code) ({ error } = await supabase.auth.exchangeCodeForSession(code));
 
   if (error) return NextResponse.redirect(new URL('/login?error=link', origin));
-  const target = type === 'recovery' ? '/reset-password' : dest;
+  const target = dest;
   return NextResponse.redirect(new URL(type === 'signup' ? target + (target.includes('?') ? '&' : '?') + 'confirmed=1' : target, origin));
 }

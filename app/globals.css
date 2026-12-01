@@ -47,3 +47,4 @@ summary { cursor: pointer; font-weight: 600; }
 .legal h2 { margin-top: 28px; font-size: 20px; }
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .foot nav { display: flex; gap: 16px; flex-wrap: wrap; }
+.stack textarea { padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: none; color: var(--ink); font: inherit; resize: vertical; }

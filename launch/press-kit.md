@@ -5,15 +5,15 @@
 **Founder:** [Your name], [one line about you and why you built Habit Hub].
 
 **Links**
-- Site: https://habithub-liftoff.xyz
-- Support: support@habithub-liftoff.xyz
-- Privacy: https://habithub-liftoff.xyz/privacy
-- Terms: https://habithub-liftoff.xyz/terms
+- Site: https://habit-hub-plum.vercel.app
+- Contact and feedback: https://habit-hub-plum.vercel.app/contact
+- Privacy: https://habit-hub-plum.vercel.app/privacy
+- Terms: https://habit-hub-plum.vercel.app/terms
 
 **Assets** (add these files here before sharing)
 - Logo / icon: launch/assets/icon.png
 - Screenshots: launch/assets/habit-list.png, launch/assets/streak.png
-- Social preview image: generated at https://habithub-liftoff.xyz/opengraph-image
+- Social preview image: generated at https://habit-hub-plum.vercel.app/opengraph-image
 
 **Facts**
 - Platform: web

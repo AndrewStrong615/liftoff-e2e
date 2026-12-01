@@ -61,7 +61,7 @@ export default function AuthForm({ mode }) {
       {signup ? (
         <p className="note">By signing up you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>. Already have an account? <a href="/login">Sign in</a></p>
       ) : (
-        <p className="note"><a href="/forgot-password">Forgot your password?</a> · New here? <a href="/signup">Create an account</a></p>
+        <p className="note">New here? <a href="/signup">Create an account</a></p>
       )}
     </main>
   );

@@ -27,5 +27,5 @@ export async function middleware(request) {
 }
 
 export const config = {
-  matcher: ['/app/:path*', '/login', '/signup', '/forgot-password', '/reset-password'],
+  matcher: ['/app/:path*', '/login', '/signup'],
 };

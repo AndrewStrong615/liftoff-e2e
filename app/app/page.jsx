@@ -1,7 +1,6 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { track } from '@/lib/analytics';
-import { SUPPORT_EMAIL } from '@/lib/site';
 import { createClient } from '@/lib/supabase/client';
 
 const FREE_LIMIT = 3;
@@ -26,7 +25,6 @@ export default function AppPage() {
   const [name, setName] = useState('');
   const [error, setError] = useState('');
   const [loaded, setLoaded] = useState(false);
-  const [userId, setUserId] = useState('');
 
   const load = useCallback(async () => {
     const [h, c, s] = await Promise.all([
@@ -47,8 +45,7 @@ export default function AppPage() {
 
   useEffect(() => {
     load();
-    supabase.auth.getUser().then(({ data }) => setUserId(data.user?.id ?? ''));
-  }, [load, supabase]);
+  }, [load]);
 
   const full = !pro && habits.length >= FREE_LIMIT;
 
@@ -118,11 +115,7 @@ export default function AppPage() {
         ))}
       </ul>
       <p className="note">
-        <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Habit Hub feedback')}&body=${encodeURIComponent(`
-
----
-App version: ${process.env.NEXT_PUBLIC_APP_VERSION || 'web'}
-User: ${userId}`)}`}>Send feedback</a>
+        <a href="/contact">Send feedback</a>
         {' · '}
         <a href="/delete-account">Delete my account</a>
       </p>

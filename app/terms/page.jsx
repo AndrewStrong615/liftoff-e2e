@@ -1,5 +1,3 @@
-import { SUPPORT_EMAIL } from '@/lib/site';
-
 export const metadata = { title: 'Terms of Service' };
 
 export default function Terms() {
@@ -25,7 +23,7 @@ export default function Terms() {
       <p>Habit Hub is provided "as is". We work to keep it available and accurate, but we do not promise it will be uninterrupted or error free, and we are not liable for indirect losses to the extent the law allows. Habit Hub is not medical advice.</p>
 
       <h2>Changes and contact</h2>
-      <p>We may update these terms and will change the date above when we do. Questions: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
+      <p>We may update these terms and will change the date above when we do. Questions: use the <a href="/contact">contact page</a>.</p>
     </main>
   );
 }
