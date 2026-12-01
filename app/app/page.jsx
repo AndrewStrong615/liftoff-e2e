@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
+import { track } from '@/lib/analytics';
 import { createClient } from '@/lib/supabase/client';
 
 const FREE_LIMIT = 3;
@@ -58,7 +59,10 @@ export default function AppPage() {
     } = await supabase.auth.getUser();
     const { error } = await supabase.from('habits').insert({ name: trimmed, user_id: user.id });
     if (error) setError(error.message.includes('Free plan') ? 'Free plan is limited to 3 habits.' : 'Could not add the habit.');
-    else setName('');
+    else {
+      track('habit_added', { habit_count: habits.length + 1 });
+      setName('');
+    }
     await load();
   }
 
@@ -72,6 +76,12 @@ export default function AppPage() {
       ? await supabase.from('checkins').delete().eq('habit_id', h.id).eq('day', today())
       : await supabase.from('checkins').insert({ habit_id: h.id, user_id: user.id, day: today() });
     if (error) setError('Could not save that check-in.');
+    else if (!done) {
+      track('habit_checked_in', { streak: streak([...h.days, today()]) });
+      // Activated: the first check-in a person ever makes. The update matches only while activated_at is empty, so it fires once.
+      const { data: first } = await supabase.from('profiles').update({ activated_at: new Date().toISOString() }).eq('id', user.id).is('activated_at', null).select('id');
+      if (first?.length) track('activated');
+    }
     await load();
   }
 

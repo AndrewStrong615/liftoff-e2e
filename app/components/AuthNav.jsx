@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import * as Sentry from '@sentry/nextjs';
+import { identify, resetAnalytics } from '@/lib/analytics';
 import { createClient } from '@/lib/supabase/client';
 
 export default function AuthNav() {
@@ -15,6 +16,7 @@ export default function AuthNav() {
 
   useEffect(() => {
     Sentry.setUser(user ? { id: user.id } : null);
+    if (user) identify(user.id, { email: user.email });
   }, [user]);
 
   if (user === undefined) return <a href="/login" className="btn">Sign in</a>;
@@ -29,7 +31,7 @@ export default function AuthNav() {
   return (
     <>
       <a href="/app" className="btn">Open the app</a>
-      <form action="/auth/signout" method="post">
+      <form action="/auth/signout" method="post" onSubmit={resetAnalytics}>
         <button className="link">Sign out</button>
       </form>
     </>

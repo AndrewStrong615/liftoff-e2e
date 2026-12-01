@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { identify, track } from '@/lib/analytics';
 import { createClient } from '@/lib/supabase/client';
 
 export default function AuthForm({ mode }) {
@@ -23,12 +24,20 @@ export default function AuthForm({ mode }) {
         options: { emailRedirectTo: `${location.origin}/auth/confirm?next=/app` },
       });
       if (error) setError(error.message);
-      else if (data.session) location.assign('/app');
-      else setMessage('Check your email for a link to confirm your account.');
+      else {
+        if (data.user) identify(data.user.id, { email });
+        track('signed_up', { method: 'email' });
+        if (data.session) location.assign('/app');
+        else setMessage('Check your email for a link to confirm your account.');
+      }
     } else {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) setError(error.message);
-      else location.assign('/app');
+      else {
+        identify(data.user.id, { email });
+        track('signed_in', { method: 'email' });
+        location.assign('/app');
+      }
     }
     setBusy(false);
   }
