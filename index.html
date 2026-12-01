@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Focus Timer</title>
   <link rel="stylesheet" href="style.css">
+  <script>
+    window.sentryOnLoad = function () {
+      Sentry.init({
+        environment: location.hostname === 'localhost' ? 'development' : 'production',
+        release: 'focus-timer@1.0.0',
+      });
+    };
+  </script>
+  <script src="https://js.sentry-cdn.com/c43ec14ade525b2bb1d1bfcd234c54d4.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
   <main>
