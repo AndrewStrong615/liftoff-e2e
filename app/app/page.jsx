@@ -2,6 +2,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { track } from '@/lib/analytics';
 import { createClient } from '@/lib/supabase/client';
+import ManageBilling from '../components/ManageBilling';
+import UpgradeButton from '../components/UpgradeButton';
 
 const FREE_LIMIT = 3;
 
@@ -46,6 +48,18 @@ export default function AppPage() {
   useEffect(() => {
     load();
   }, [load]);
+
+  // Back from Checkout: the webhook may take a few seconds to record the purchase, so keep checking for a bit.
+  useEffect(() => {
+    if (!loaded || pro || !new URLSearchParams(location.search).get('upgraded')) return;
+    let tries = 0;
+    const timer = setInterval(() => {
+      tries += 1;
+      load();
+      if (tries >= 15) clearInterval(timer);
+    }, 2000);
+    return () => clearInterval(timer);
+  }, [loaded, pro, load]);
 
   const full = !pro && habits.length >= FREE_LIMIT;
 
@@ -99,7 +113,15 @@ export default function AppPage() {
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Read 10 pages" aria-label="New habit" maxLength={100} />
         <button className="btn primary" disabled={full}>Add</button>
       </form>
-      {full ? <p className="note">Free plan: 3 habits. <a href="/pricing">Go Pro</a> for unlimited.</p> : null}
+      {loaded && pro ? (
+        <p className="note" data-testid="pro-active">Habit Hub Pro: unlimited habits. <ManageBilling /></p>
+      ) : null}
+      {loaded && !pro ? (
+        <p className="note">
+          {full ? 'Free plan: 3 habits, all in use. ' : 'Free plan: up to 3 habits. '}
+          <UpgradeButton className="btn">Go Pro for $5/month</UpgradeButton>
+        </p>
+      ) : null}
       {error ? <p className="error" role="alert">{error}</p> : null}
       {loaded && habits.length === 0 ? <p className="note">No habits yet. Add the first one you want to keep.</p> : null}
       <ul className="habits">
