@@ -1,0 +1,25 @@
+:root { --bg: #fafaf9; --ink: #1a1a19; --muted: #6b6b68; --line: rgba(0,0,0,.1); --accent: #4f46e5; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111; --ink: #ededeb; --muted: #9a9a96; --line: rgba(255,255,255,.12); --accent: #818cf8; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+a { color: inherit; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.top nav { display: flex; gap: 16px; align-items: center; }
+.brand { font-weight: 700; text-decoration: none; }
+main { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+.hero h1 { font-size: 44px; line-height: 1.1; margin: 0 0 12px; }
+.lead, .note { color: var(--muted); }
+.btn { display: inline-block; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); text-decoration: none; background: none; color: inherit; font: inherit; cursor: pointer; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.features { margin-top: 32px; padding: 0; list-style: none; display: grid; gap: 12px; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.plan { border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.price { font-size: 32px; font-weight: 700; margin: 4px 0; }
+.price span { font-size: 16px; color: var(--muted); }
+.add { display: flex; gap: 8px; margin-bottom: 16px; }
+.add input { flex: 1; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: none; color: inherit; font: inherit; }
+.habits { list-style: none; padding: 0; display: grid; gap: 8px; }
+.habits li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.habits label { flex: 1; display: flex; gap: 8px; align-items: center; }
+.streak { color: var(--muted); font-size: 14px; }
+.link { background: none; border: 0; color: var(--muted); cursor: pointer; }
